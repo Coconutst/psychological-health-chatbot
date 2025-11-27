@@ -1,5 +1,7 @@
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import App from './App.vue'
+import router from './router'
 import './style.css'
 
 // FontAwesome配置
@@ -101,12 +103,14 @@ library.add(
 )
 
 console.log('🎯 [MAIN] 开始创建Vue应用')
-console.log('📦 [MAIN] Vue版本:', createApp.version || 'Unknown')
-console.log('🌍 [MAIN] 环境模式:', import.meta.env.MODE)
-console.log('🔗 [MAIN] API基础URL:', import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000')
 
 const app = createApp(App)
+const pinia = createPinia()
+
+app.use(pinia)
+app.use(router)
 app.component('font-awesome-icon', FontAwesomeIcon)
+
 console.log('✅ [MAIN] Vue应用创建成功')
 
 app.mount('#app')
@@ -116,13 +120,6 @@ console.log('🚀 [MAIN] Vue应用已挂载到#app')
 app.config.errorHandler = (err, vm, info) => {
   console.error('💥 [ERROR] Vue全局错误:', err)
   console.error('📍 [ERROR] 错误信息:', info)
-  console.error('🔍 [ERROR] 组件实例:', vm)
-}
-
-// 全局警告处理
-app.config.warnHandler = (msg, vm, trace) => {
-  console.warn('⚠️ [WARN] Vue警告:', msg)
-  console.warn('📍 [WARN] 组件追踪:', trace)
 }
 
 console.log('🎉 [MAIN] 应用启动完成！')
